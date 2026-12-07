@@ -162,6 +162,16 @@ body{
   font-size:17px;line-height:0;cursor:pointer;
   display:flex;align-items:center;justify-content:center;
 }
+/* draw + and − as two crisp bars so they sit exactly in the centre, whatever the font */
+.plus,.step button{position:relative;font-size:0;padding:0;}
+.plus::before,.plus::after,
+.step button::before,.step button[data-add]::after{
+  content:"";position:absolute;left:50%;top:50%;
+  width:12px;height:1.5px;border-radius:1px;background:currentColor;
+  transform:translate(-50%,-50%);
+}
+.step button::before,.step button[data-add]::after{width:10px;}
+.plus::after,.step button[data-add]::after{transform:translate(-50%,-50%) rotate(90deg);}
 .step b{
   min-width:42px;text-align:center;color:var(--paper);
   font-family:"Manrope",sans-serif;font-weight:700;font-size:12px;white-space:nowrap;
